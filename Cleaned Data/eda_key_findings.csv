@@ -1,0 +1,11 @@
+area,metric,value,insight
+Overall,Churn rate,28.4%,More than 1 in 4 customers with a known outcome left
+Revenue,Monthly revenue lost,"$139,113",31.9% of monthly revenue walked out
+Contract,Month-to-Month vs Two Year,51.7% vs 2.6%,Longer contracts almost eliminate churn
+Tenure,First 6 months,77.2%,New customers are the highest-risk group
+Product,Fiber Optic churn,42.1%,The premium product has the highest churn
+Segment,Month-to-Month + Fiber,61.6%,Riskiest segment: target for retention
+Offer,Offer E churn,67.6%,Offer E attracts customers who leave
+Services,Online Security (without vs with),44.7% vs 15.0%,Protective add-ons keep customers
+Reason,Competitor share of churn,45.0%,Better devices and offers from competitors are the #1 reason
+Geography,San Diego churn,66.5%,"A local hotspot, 2.3x the average"

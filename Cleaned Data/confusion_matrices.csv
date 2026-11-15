@@ -1,0 +1,21 @@
+model,actual,predicted,customers
+Random Forest,Stayed,Stayed,898
+Random Forest,Stayed,Churned,46
+Random Forest,Churned,Stayed,127
+Random Forest,Churned,Churned,247
+SVM,Stayed,Stayed,857
+SVM,Stayed,Churned,87
+SVM,Churned,Stayed,108
+SVM,Churned,Churned,266
+Linear Regression,Stayed,Stayed,857
+Linear Regression,Stayed,Churned,87
+Linear Regression,Churned,Stayed,117
+Linear Regression,Churned,Churned,257
+Decision Tree,Stayed,Stayed,890
+Decision Tree,Stayed,Churned,54
+Decision Tree,Churned,Stayed,155
+Decision Tree,Churned,Churned,219
+Logistic Regression,Stayed,Stayed,848
+Logistic Regression,Stayed,Churned,96
+Logistic Regression,Churned,Stayed,120
+Logistic Regression,Churned,Churned,254

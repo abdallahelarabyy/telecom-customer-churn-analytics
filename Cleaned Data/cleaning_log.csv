@@ -1,0 +1,29 @@
+step,column,action,rows_affected,reason
+Column names,all,renamed to snake_case,0,"consistent, code-friendly names"
+Duplicates,all,"checked, none found",0,each row must be one unique customer
+Duplicates,all,"checked, none found",0,each row must be one unique customer
+Missing values,internet_type,filled with 'No Internet',1526,customer has no internet service
+Missing values,avg_monthly_gb_download,filled with 0,1526,no internet = no downloads
+Missing values,online_security,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,online_backup,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,device_protection_plan,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,premium_tech_support,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,streaming_tv,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,streaming_movies,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,streaming_music,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,unlimited_data,filled with 'No',1526,data dictionary: 'No' if no internet service
+Missing values,multiple_lines,filled with 'No',682,data dictionary: 'No' if no phone service
+Missing values,avg_monthly_long_distance_charges,filled with 0,682,no phone = no long-distance charges
+Missing values,offer,filled with 'None',3877,customer did not accept any offer
+Missing values,churn_category,filled with 'Not Churned',5174,only churned customers give a reason
+Missing values,churn_reason,filled with 'Not Churned',5174,only churned customers give a reason
+Invalid values,monthly_charge,negative values replaced with total_charges / tenure,120,monthly charge cannot be negative; total/tenure matches real charges (ratio 1.0)
+Consistency checks,multiple,7 business rules checked,0,verify the numbers agree with each other
+Outliers,avg_monthly_gb_download,capped at IQR upper fence 55.5 -> new column avg_monthly_gb_download_capped,649,limit the influence of extreme values on the models
+Outliers,number_of_referrals,capped at IQR upper fence 7.5 -> new column number_of_referrals_capped,676,limit the influence of extreme values on the models
+Outliers,number_of_dependents,zero-inflated -> flag column has_dependents,1627,IQR = 0 marks every non-zero value as an outlier; a Yes/No flag is more meaningful
+Outliers,total_extra_data_charges,zero-inflated -> flag column has_extra_data_charges,728,IQR = 0 marks every non-zero value as an outlier; a Yes/No flag is more meaningful
+Outliers,total_refunds,zero-inflated -> flag column has_refund,525,IQR = 0 marks every non-zero value as an outlier; a Yes/No flag is more meaningful
+Outliers,total_revenue / total_long_distance_charges,kept (no change),0,"genuine high-value, long-tenure customers"
+Feature engineering,multiple,"added churn_flag, tenure_group, age_group, monthly_charge_band, service_type, num_addon_services, has_offer, avg_revenue_per_month, population",0,"richer analysis, dashboard filters and model features"
+Data types,27 text columns,converted to category,0,fixed set of values; less memory

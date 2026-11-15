@@ -1,0 +1,82 @@
+table 'Confusion Matrix'
+	lineageTag: 5545d6cd-47bd-294b-ee93-c3025fe09907
+
+	measure 'CM Customers' = VAR m = [Selected Model] RETURN CALCULATE ( SUM ( 'Confusion Matrix'[Customers] ), 'Confusion Matrix'[Model] = m )
+		formatString: #,0
+		displayFolder: Model
+		lineageTag: 20d2f12f-0b5e-0d67-6978-16380d4295d1
+
+	measure 'CM Color' = IF ( SELECTEDVALUE ( 'Confusion Matrix'[Actual] ) = SELECTEDVALUE ( 'Confusion Matrix'[Predicted] ), "#CDE2FB", "#FBD3C2" )
+		displayFolder: Formatting
+		lineageTag: bc8b82d5-0f59-e2f4-831d-9bae545f11d8
+
+	column Model
+		dataType: string
+		lineageTag: e613b03c-92b1-939b-2d2e-7a7c093c3423
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual
+		dataType: string
+		lineageTag: ad503e81-c79e-623d-05e2-dfc2709ece05
+		summarizeBy: none
+		sourceColumn: Actual
+		sortByColumn: 'Actual Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Predicted
+		dataType: string
+		lineageTag: abc0f4a3-28be-6349-5814-51626dba492c
+		summarizeBy: none
+		sourceColumn: Predicted
+		sortByColumn: 'Predicted Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: c27c699b-2fd1-27e3-5702-c5e0783b7272
+		summarizeBy: none
+		sourceColumn: Customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 38a651e9-3999-e69c-5884-0b00fab737b4
+		summarizeBy: none
+		sourceColumn: Actual Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Predicted Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67a019e3-5ffd-792e-7c0c-2cd77b878feb
+		summarizeBy: none
+		sourceColumn: Predicted Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Confusion Matrix' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Cleaned Data\confusion_matrices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"actual", type text}, {"predicted", type text}, {"customers", Int64.Type}}),
+				    Renamed = Table.RenameColumns(Typed, {{"model", "Model"}, {"actual", "Actual"}, {"predicted", "Predicted"}, {"customers", "Customers"}}),
+				    ActualOrder = Table.AddColumn(Renamed, "Actual Order", each if [Actual] = "Stayed" then 1 else 2, Int64.Type),
+				    PredictedOrder = Table.AddColumn(ActualOrder, "Predicted Order", each if [Predicted] = "Stayed" then 1 else 2, Int64.Type)
+				in
+				    PredictedOrder
+
+	annotation PBI_ResultType = Table
+

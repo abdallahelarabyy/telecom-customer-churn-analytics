@@ -1,0 +1,148 @@
+table 'Model Scores'
+	lineageTag: c23b4277-2f95-6024-0543-ed1e607dae83
+
+	measure 'Best Model' = MAXX ( TOPN ( 1, ALL ( 'Model Scores' ), 'Model Scores'[Accuracy], DESC ), 'Model Scores'[Model] )
+		displayFolder: Model
+		lineageTag: e43311b1-9b5f-96ec-391d-d46f2a5b383e
+
+	measure 'Selected Model' = IF ( HASONEVALUE ( 'Confusion Matrix'[Model] ), VALUES ( 'Confusion Matrix'[Model] ), [Best Model] )
+		displayFolder: Model
+		lineageTag: 8cd657ab-3610-9a1e-d609-f0137bb7c2c3
+
+	measure 'Model Accuracy' = VAR m = [Selected Model] RETURN CALCULATE ( MAX ( 'Model Scores'[Accuracy] ), REMOVEFILTERS ( 'Model Scores' ), 'Model Scores'[Model] = m )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: dff59b58-4fe1-d6cf-5151-07d0d5dbe1b9
+
+	measure 'Model ROC AUC' = VAR m = [Selected Model] RETURN CALCULATE ( MAX ( 'Model Scores'[ROC AUC] ), REMOVEFILTERS ( 'Model Scores' ), 'Model Scores'[Model] = m )
+		formatString: 0.000
+		displayFolder: Model
+		lineageTag: 687d5350-c28e-6bfa-5ab9-69049e12c7c5
+
+	measure 'Model Recall' = VAR m = [Selected Model] RETURN CALCULATE ( MAX ( 'Model Scores'[Recall] ), REMOVEFILTERS ( 'Model Scores' ), 'Model Scores'[Model] = m )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: 3e2f2d46-fb74-cec7-bdd6-978b4238f5c9
+
+	measure 'Model Precision' = VAR m = [Selected Model] RETURN CALCULATE ( MAX ( 'Model Scores'[Precision] ), REMOVEFILTERS ( 'Model Scores' ), 'Model Scores'[Model] = m )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: 8a16b155-97b5-df39-1b05-645d5092a48d
+
+	measure 'Model CV Accuracy' = VAR m = [Selected Model] RETURN CALCULATE ( MAX ( 'Model Scores'[CV Accuracy] ), REMOVEFILTERS ( 'Model Scores' ), 'Model Scores'[Model] = m )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: 88146262-377c-2409-e2cd-57f54c41d1d2
+
+	measure 'Baseline Accuracy' = VALUE ( LOOKUPVALUE ( 'Model Summary'[Value], 'Model Summary'[Metric], "baseline_accuracy" ) )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: fd8a24f9-1da5-8cc8-67c4-d78aa9bb4ccd
+
+	measure 'Accuracy Lift' = ( [Model Accuracy] - [Baseline Accuracy] ) * 100
+		formatString: +0.0" pts"
+		displayFolder: Model
+		lineageTag: 55df743e-05ea-1c4b-13a5-88c52af43a2b
+
+	measure 'Accuracy Note' = [Selected Model] & "  (" & FORMAT ( [Accuracy Lift], "+0.0" ) & " pts)"
+		displayFolder: Model
+		lineageTag: 9ba842f9-4125-a389-3fc7-776135b8e253
+
+	measure 'Test Accuracy' = MAX ( 'Model Scores'[Accuracy] )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: df2dd0ef-5826-f5c9-01a8-6e7e7c467205
+
+	measure 'Model Bar Color' = IF ( SELECTEDVALUE ( 'Model Scores'[Model] ) = [Selected Model], "#EB6834", "#2A78D6" )
+		displayFolder: Formatting
+		lineageTag: a7edf843-96c1-dfb1-ce27-0ec00397994b
+
+	measure 'Fair Accuracy' = VALUE ( LOOKUPVALUE ( 'Model Summary'[Value], 'Model Summary'[Metric], "fair_accuracy_tenure_4plus" ) )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: da281243-ccca-676d-a440-0d7a13956a93
+
+	measure 'Fair Baseline' = VALUE ( LOOKUPVALUE ( 'Model Summary'[Value], 'Model Summary'[Metric], "fair_baseline_tenure_4plus" ) )
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: f942c2b5-0442-1dcb-e2a3-ca699f234714
+
+	column Model
+		dataType: string
+		lineageTag: 476c2523-b7c5-75c6-e01c-637768b14008
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Accuracy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3450755a-fac7-f499-7b0b-cc6688e8e3a5
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Precision
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3f1f6196-8f99-17b3-fa5d-72de5e27aac8
+		summarizeBy: none
+		sourceColumn: Precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recall
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6826e582-379c-8905-e12d-369b7514f8f6
+		summarizeBy: none
+		sourceColumn: Recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'F1 Score'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 230f2825-875e-0fd4-188a-05f207b791bd
+		summarizeBy: none
+		sourceColumn: F1 Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ROC AUC'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 19265be4-e514-6f7d-8145-44a8963ccffb
+		summarizeBy: none
+		sourceColumn: ROC AUC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CV Accuracy'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5d9c81b6-d081-d7d1-c001-397a5719e007
+		summarizeBy: none
+		sourceColumn: CV Accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Model Scores' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Cleaned Data\model_comparison.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"accuracy", type number}, {"precision", type number}, {"recall", type number}, {"f1", type number}, {"roc_auc", type number}}, "en-US"),
+				    CvSource = Csv.Document(File.Contents(DataFolder & "Cleaned Data\cv_results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    CvTyped = Table.TransformColumnTypes(Table.PromoteHeaders(CvSource, [PromoteAllScalars = true]), {{"model", type text}, {"cv_accuracy_mean", type number}, {"cv_accuracy_std", type number}}, "en-US"),
+				    Merged = Table.NestedJoin(Typed, {"model"}, CvTyped, {"model"}, "Cv", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "Cv", {"cv_accuracy_mean"}),
+				    Renamed = Table.RenameColumns(Expanded, {{"model", "Model"}, {"accuracy", "Accuracy"}, {"precision", "Precision"}, {"recall", "Recall"}, {"f1", "F1 Score"}, {"roc_auc", "ROC AUC"}, {"cv_accuracy_mean", "CV Accuracy"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

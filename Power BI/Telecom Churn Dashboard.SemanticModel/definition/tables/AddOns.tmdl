@@ -1,0 +1,49 @@
+table AddOns
+	lineageTag: b83c90a0-de95-b0fa-596d-2281e430cecd
+
+	measure 'Add-on Churn Rate' = DIVIDE ( CALCULATE ( COUNTROWS ( AddOns ), Customers[Customer Status] = "Churned" ), CALCULATE ( COUNTROWS ( AddOns ), Customers[Customer Status] <> "Joined" ) )
+		formatString: 0.0%
+		displayFolder: Churn
+		lineageTag: d398bdbc-a453-1239-5601-8d07573a45a9
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 3bd04211-4977-2fa6-00df-50905ff6e517
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 5baf12af-6dcb-ef34-e9aa-4b97f98b3f3f
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Service'
+		dataType: string
+		lineageTag: 3f6f6837-d78f-0793-4b77-d004b29a2e34
+		summarizeBy: none
+		sourceColumn: Has Service
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AddOns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Cleaned Data\telecom_churn_clean.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"customer_id", "internet_service", "online_security", "online_backup", "device_protection_plan", "premium_tech_support", "streaming_tv", "streaming_movies", "streaming_music", "unlimited_data"}),
+				    InternetOnly = Table.SelectRows(Kept, each [internet_service] = "Yes"),
+				    Unpivoted = Table.UnpivotOtherColumns(Table.RemoveColumns(InternetOnly, {"internet_service"}), {"customer_id"}, "Service", "Has Service"),
+				    Pretty = Table.TransformColumns(Unpivoted, {{"Service", each Text.Replace(Text.Proper(Text.Replace(_, "_", " ")), "Tv", "TV"), type text}}),
+				    Renamed = Table.RenameColumns(Pretty, {{"customer_id", "Customer ID"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Customer ID", type text}, {"Has Service", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

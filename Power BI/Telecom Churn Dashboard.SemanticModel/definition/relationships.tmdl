@@ -1,4 +1,0 @@
-relationship 660aee7d-8013-645d-1299-583afae5b16c
-	fromColumn: AddOns.'Customer ID'
-	toColumn: Customers.'Customer ID'
-

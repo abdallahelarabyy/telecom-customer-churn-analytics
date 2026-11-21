@@ -25,7 +25,7 @@ A California telecom company lost **28.4%** of its customers with a known outcom
 | 2. EDA | `Notebooks/02_eda.ipynb` | KPIs, histograms, bar, line and scatter charts, correlation, segment heatmap | 19 figures, `eda_key_findings.csv` |
 | 3. Modeling | `Notebooks/03_modeling.ipynb` | Logistic Regression, Decision Tree, Random Forest, Linear Regression (0.5 threshold) and SVM in scikit-learn pipelines; accuracy, confusion matrix, ROC-AUC, 5-fold CV; robustness check; scores every customer | `model_comparison.csv`, `churn_predictions.csv`, `Models/churn_model.joblib` |
 | 4. AI insights | `Notebooks/04_ai_insights.ipynb` | Automatic insight engine (ranks every segment by business impact and writes the insights) + Generative-AI narrative and recommendations | `AI Insights/ai_insights.md`, `ai_insights.csv` |
-| 5. Dashboard | `Power BI/Telecom Churn Dashboard.pbip` | 6-page interactive Power BI report with KPIs, slicers, drill-down, model performance and predictive risk | dashboard + `Figures/dashboard/` |
+| 5. Dashboard | `Power BI/Telecom Churn Dashboard.pbix` | 6-page interactive Power BI report with KPIs, slicers, drill-down, model performance and predictive risk | dashboard + `Figures/dashboard/` |
 
 ## Key insights
 
@@ -92,16 +92,16 @@ Telecom Churn Analysis/
 ├── Cleaned Data/        clean dataset, cleaning log, model outputs and predictions
 ├── Figures/             28 analysis charts + dashboard screenshots
 ├── AI Insights/         insight report, insights table, AI assistance log
-├── Models/              trained Random Forest pipeline (created by notebook 03)
-├── Power BI/            Telecom Churn Dashboard.pbip (Power BI project)
-└── Presentation/        slide deck, video script and recording guide
+├── Models/              trained Random Forest pipeline (created by notebook 03, not in the repo)
+├── Power BI/            Telecom Churn Dashboard.pbix
+└── Presentation/        slide deck (.pptx and .pdf)
 ```
 
 ## How to run it
 
 1. Install Python 3.10+ and the packages: `pip install -r requirements.txt`
-2. Run the notebooks in order: `01` → `02` → `03` → `04`.
-3. Open `Power BI/Telecom Churn Dashboard.pbip` in Power BI Desktop. If you moved the folder, go to **Transform data → Edit parameters** and set **DataFolder** to the project folder (ending with `\`), then **Refresh**.
+2. Run the notebooks in order: `01` → `02` → `03` → `04`. Notebook 03 also recreates `Models/churn_model.joblib`, which is not stored in the repo (28 MB).
+3. Open `Power BI/Telecom Churn Dashboard.pbix` in Power BI Desktop. The report opens with its data already loaded. Before you click **Refresh** on another computer, go to **Transform data → Edit parameters** and set **DataFolder** to the folder you cloned the project into (ending with `\`).
 4. In Power BI Desktop, hold **Ctrl** while clicking the page buttons in the header (no Ctrl needed in reading view or the Power BI service).
 
 ## AI assistance

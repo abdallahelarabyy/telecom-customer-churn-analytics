@@ -5,11 +5,12 @@
 __pycache__/
 .ipynb_checkpoints/
 
-# Power BI local files (cache and per-user settings)
+# Power BI local files
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 
 # Large / generated files
 Models/*.joblib
-Presentation/*.mp4
-Presentation/*.mkv
+*.mp4
+*.mkv
+*.zip

@@ -106,8 +106,8 @@ Telecom Churn Analysis/
 
 ## AI assistance
 
-Generative AI (Claude, Anthropic) was used as an assistant throughout: to recommend cleaning rules and flag anomalies, plan the charts, design the modeling pipeline (it flagged the leakage columns and the tenure labelling trap), and draft the narrative and recommendations. Every suggestion was verified against the data in the notebooks, and every number in the AI text is inserted from calculated variables. See `AI Insights/ai_assistance_log.md`.
+Generative AI was used as an assistant throughout: to recommend cleaning rules and flag anomalies, plan the charts, design the modeling pipeline (it flagged the leakage columns and the tenure labelling trap), and draft the narrative and recommendations. Every suggestion was verified against the data in the notebooks, and every number in the AI text is inserted from calculated variables. See `AI Insights/ai_assistance_log.md`.
 
 ## Tools
 
-Python (pandas, NumPy, matplotlib, seaborn, scikit-learn) · Jupyter in VS Code · Power BI Desktop (Power Query, DAX) · Generative AI (Claude)
+Python (pandas, NumPy, matplotlib, seaborn, scikit-learn) · Jupyter in VS Code · Power BI Desktop (Power Query, DAX) · Generative AI
